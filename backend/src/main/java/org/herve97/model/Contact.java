@@ -104,4 +104,7 @@ public class Contact {
     public Long getId() {
         return id;
     }
+
+    public void setId(Long id) {
+    }
 }
