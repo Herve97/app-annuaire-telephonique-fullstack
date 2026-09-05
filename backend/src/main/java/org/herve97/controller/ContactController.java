@@ -42,6 +42,7 @@ public class ContactController {
 
     @PostMapping
     public ResponseEntity<Contact> create(@RequestBody ContactDTO contact){
+        System.out.println("Contact body: " + contact);
         // 1) on retrouve l'utilisateur propriétaire du contact
         Utilisateur owner = utilisateurService
                 .findById(contact.utilisateurId)
@@ -55,6 +56,7 @@ public class ContactController {
         newContact.setEmail(contact.email);
         newContact.setDirection(contact.direction);
         newContact.setBureau(contact.bureau);
+        newContact.setPoste(contact.intitulePoste);
 
         Contact created = contactService.create(newContact);
         return ResponseEntity.created(URI.create("/api/contacts/"+created.getId())).body(created);
@@ -70,6 +72,7 @@ public class ContactController {
                     existing.setEmail(contact.email);
                     existing.setDirection(contact.direction);
                     existing.setBureau(contact.bureau);
+                    existing.setPoste(contact.intitulePoste);
                     // Possibilité de changer de propriétaire
                     if(contact.utilisateurId != null){
                       Utilisateur owner = utilisateurService

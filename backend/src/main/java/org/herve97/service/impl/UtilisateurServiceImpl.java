@@ -3,10 +3,12 @@ package org.herve97.service.impl;
 import org.herve97.model.Utilisateur;
 import org.herve97.repository.UtilisateurRepository;
 import org.herve97.service.UtilisateurService;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
 
+@Service
 public class UtilisateurServiceImpl implements UtilisateurService {
 
     private final UtilisateurRepository utilisateurRepository;

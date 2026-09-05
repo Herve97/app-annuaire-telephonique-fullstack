@@ -3,10 +3,12 @@ package org.herve97.service.impl;
 import org.herve97.model.Contact;
 import org.herve97.repository.ContactRepository;
 import org.herve97.service.ContactService;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
 
+@Service
 public class ContactServiceImpl implements ContactService {
 
     private final ContactRepository contactRepository;
